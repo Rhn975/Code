@@ -54,8 +54,6 @@ def recommandation(mot_de_passe_user,compteur_min,compteur_maj,compteur_chi,comp
     if compteur_lon == 0:
         phrase = phrase + "une longeur de texte superieur a 8, "
     
-    
-    
     if phrase == "Pour proteger votre mot de passe veullier mettre : ":
         return "Votre mot de passe respecte tout les criteres"
 

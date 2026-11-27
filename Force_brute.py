@@ -1,5 +1,6 @@
 from random import *
 from pathlib import Path
+from getpass import getpass
 
 def Autenthification():
     mot_de_passe = "1636"
@@ -7,12 +8,12 @@ def Autenthification():
     compteur = 0
     print("Authentification requise")
     while True:
-        mot_de_passe_user = input("Quelle est votre mot de passe ? ")
+        mot_de_passe_user = getpass("Quelle est votre mot de passe ? ")
         if mot_de_passe != mot_de_passe_user:
             nbr_max_tentative -= 1
             print("Le mot de passe ne correspond pas. il vous reste " + str(nbr_max_tentative) + " tentative")
             if nbr_max_tentative == 0:
-                print("Vous n'avez plus de tentative")
+                print("Vous ne pouvez pas vous connecté, vous n'avez plus de tentative")
                 return
         else:
             break
@@ -22,7 +23,7 @@ def Autenthification():
         get_desktop_path__write_pin_file(pin)
         compteur = 0
         while compteur != 2:
-            mot_de_passe_pin = int(input("Quel est le pin qui a ete envoyé ? :"))
+            mot_de_passe_pin = int(getpass("Quel est le pin qui a ete envoyé ? :"))
             if mot_de_passe_pin == int(pin):
                 print("Le pin est bon\nBienvenu")
                 return
@@ -47,12 +48,13 @@ def get_desktop_path__write_pin_file(pin):
     bureau = Path.home() / "OneDrive" / "Bureau"
     fichier = bureau / "mon_pin.txt"
     fichier.write_text(pin)
-    print("Fichier crée .Voici le chemin: \n",fichier.resolve)
+    print("Fichier crée .\nVoici le chemin: ",fichier.resolve())
     
 def detecte_bruteforce():
     bureau = Path.home() / "OneDrive" / "Bureau"
     fichier = bureau / "bruteforce_detected.txt"
     fichier.write_text("Une tentative suspecte a été détectée.")
+    print("Tentative plus de trois fois signalé dans le fichier : ",fichier.resolve())
     
 
 
